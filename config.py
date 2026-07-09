@@ -18,45 +18,32 @@ PREFERENCES = """
 
 #____RSS feeds to search____
 RSS_FEEDS = [
-    #Finnish - education
-    {
-        "source": "Duunitori",
-        "url": "https://duunitori.fi/tyopaikat/?haku=koulutus&format=rss"
-    },
-    {
-        "source": "Duunitori",
-        "url": "https://duunitori.fi/tyopaikat/?haku=opetus&format=rss"
-    },
-    {
-        "source": "Duunitori",
-        "url": "https://duunitori.fi/tyopaikat/?haku=project&format=rss"
-    },
-    # Finnish - TE-palvelut
-    {
-        "source": "TE-palvelut",
-        "url": "https://paikat.te-palvelut.fi/tpt/?haku=opettaja&amp;sort=4&format=rss"
-    },
-    {
-        "source": "TE-palvelut",
-        "url": "https://paikat.te-palvelut.fi/tpt/?haku=teacher&amp;sort=4&format=rss"
-    },
-    # International - Indeed Finland
+    # Indeed Finland - education
     {
         "source": "Indeed Finland",
-        "url": "https://fi.indeed.com/jobs?q=education+technology&l=Finland&format=rss"
+        "url": "https://rss.indeed.com/rss?q=education+technology&l=Helsinki%2C+Finland&lang=en"
     },
     {
         "source": "Indeed Finland",
-        "url": "https://fi.indeed.com/jobs?q=project+coordinator&l=Finland&format=rss"
-    },
-    # International remote
-    {
-        "source": "RemoteOK",
-        "url": "https://remoteok.com/remote-edu-jobs.rss"
+        "url": "https://rss.indeed.com/rss?q=project+coordinator&l=Helsinki%2C+Finland&lang=en"
     },
     {
-        "source": "RemoteOK",
-        "url": "https://remoteok.com/remote-project-jobs.rss"
+        "source": "Indeed Finland",
+        "url": "https://rss.indeed.com/rss?q=project+manager&l=Helsinki%2C+Finland&lang=en"
+    },
+    # Reddit -- remote jobs
+    {
+        "source": "Reddit RemoteJobs",
+        "url": "https://www.reddit.com/r/RemoteJobs/search.rss?q=education&restrict_sr=1&sort=new"
+    },
+    {
+        "source": "Reddit RemoteJobs",
+        "url": "https://www.reddit.com/r/RemoteJobs/search.rss?q=edtech&restrict_sr=1&sort=new""
+    },
+    # Remote.co -- remote work listings
+    {
+        "source": "Remote.co",
+        "url": "https://remote.co/feed/?post_type=job_listing"
     },
 ]
 
