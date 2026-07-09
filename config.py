@@ -38,7 +38,7 @@ RSS_FEEDS = [
     },
     {
         "source": "Reddit RemoteJobs",
-        "url": "https://www.reddit.com/r/RemoteJobs/search.rss?q=edtech&restrict_sr=1&sort=new""
+        "url": "https://www.reddit.com/r/RemoteJobs/search.rss?q=edtech&restrict_sr=1&sort=new"
     },
     # Remote.co -- remote work listings
     {
