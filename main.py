@@ -10,7 +10,7 @@ def main():
 
     # Step 1: Load CV
     print("1. Loading CV...")
-    if not os.path.esists(CV_PATH):
+    if not os.path.exists(CV_PATH):
         print(f"Error: CV not found at '{CV_PATH}'")
         print("Place your PDF CV in the cv/ folder and rename it to your_cv.pdf")
         return
