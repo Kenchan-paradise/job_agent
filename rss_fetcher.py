@@ -1,42 +1,40 @@
 import feedparser
 from config import RSS_FEEDS, MAX_JOBS_PER_FEED
 
+# Browser-like header to avoid blocks
+feedparser.USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
 #____overall operation____
 def fetch_all_jobs():
-    """Fetch job listings from all configured RSS feeds."""
     all_jobs =[]
     seen_urls = set() #deduplicate across feeds
 
     for feed_config in RSS_FEEDS:
         source = feed_config["source"]
         url = feed_config["url"]
+        print(f"  Fetching RSS: {source}")
 
-        print(f"  Fetching: {source} - {url}")
         feed = feedparser.parse(url)
-
-        if feed.bozo:
-            print(f"  Warning: feed may be malformed for {source}")
-        
         count = 0
+        
         for entry in feed.entries:
             if count >= MAX_JOBS_PER_FEED:
                 break
 
             job_url = getattr(entry, "link", "")
-            if job_url in seen_urls:
+            if not job_url or job_url in seen_urls:
                 continue
             seen_urls.add(job_url)
 
-            job = {
+            all_jobs.append({
                 "source": source,
                 "title": getattr(entry, "title", "No title",),
                 "url": job_url,
-                "company": _extract_company(entry),
+                "company": getattr(entry, "author", "Unknown"),
                 "location": _extract_location(entry),
-                "deadline": _extract_deadline(entry),
+                "deadline": getattr(entry, "published", "Not specified"),
                 "raw_text": _extract_description(entry),
-            }
-            all_jobs.append(job)
+            })
             count += 1
     
         print(f" => {count} jobs fetched from {source}")
@@ -44,14 +42,6 @@ def fetch_all_jobs():
     return all_jobs
 
 #____functions____
-def _extract_company(entry):
-    # Different feeds put company in different fields
-    if hasattr(entry, "author"):
-        return entry.author
-    if hasattr(entry, "tags") and entry.tags:
-        return entry.tags[0].get("term", "Unknown")
-    return "Unknown"
-
 def _extract_location(entry):
     if hasattr(entry, "location"):
         return entry.location
@@ -62,13 +52,6 @@ def _extract_location(entry):
             return keyword
     return "Not specified"
 
-
-def _extract_deadline(entry):
-    # Some feeds include deadline, most don't
-    if hasattr(entry, "published"):
-        return entry.published
-    return "Not specified"
-
 def _extract_description(entry):
     # Get raw text for Claude to read
     summary = getattr(entry, "summary", "")
@@ -76,4 +59,3 @@ def _extract_description(entry):
     if hasattr(entry, "content"):
         content = entry.content[0].get("value", "")
     return (summary + " " + content).strip()
-
