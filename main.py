@@ -4,6 +4,7 @@ from cv_reader import load_cv
 from rss_fetcher import fetch_all_jobs
 from analyzer import filter_and_analyze
 from sheets_writer import write_jobs
+from scraper import scrape_all_universities
 
 def main():
     print("=== Job Search Agent ===\n")
@@ -18,9 +19,18 @@ def main():
     print(f"  CV loaded ({len(cv_text)} characters)\n")
 
     # Step 2: Fetch jobs from RSS feeds
-    print("2. Fetching jobs from RSS feeds...")
-    jobs = fetch_all_jobs()
-    print(f"  Total jobs fetched: {len(jobs)}\n")
+    print("2. Fetching jobs...")
+
+    print("  RSS feeds:")
+    rss_jobs = fetch_all_jobs()
+
+    print("\n  University websites:")
+    uni_jobs = scrape_all_universities()
+
+    jobs = rss_jobs + uni_jobs
+    seen = set()
+    jobs = [j for j in jobs if j["url"] not in seen and not seen.add(j["url"])]
+    print(f"\n  Total jobs fetched: {len(jobs)}")
 
     if not jobs:
         print("No jobs found. Check your RSS feedURLs in config.py.")
