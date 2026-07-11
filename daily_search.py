@@ -22,9 +22,9 @@ Candidate profile:
 """
 
 SEARCH_QUERIES = [
-    "EdTech instructional designer job Finland 2026",
+    "EdTech job Finland 2026",
     "project coordinator job Finland 2026",
-    "learning technology quality assurance Finland 2026",
+    "quality assurance Finland 2026",
     "remote EdTech job Europe 2026",
     "research assistant doctoral researcher education psychology Finland 2026",
 ]
