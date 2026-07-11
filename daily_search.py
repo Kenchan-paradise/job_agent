@@ -4,6 +4,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 from anthropic import Anthropic
 from sheets_writer import write_jobs
+from deadline_filter import filter_expired_jobs
 
 load_dotenv()
 client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
@@ -144,6 +145,9 @@ def main():
 
     jobs = deduplicate(jobs)
     print(f"\nTotal unique jobs found: {len(jobs)}")
+
+    jobs = filter_expired_jobs(jobs)
+    print(f"Jobs remaining after expiry screen: {len(jobs)}")
 
     if not jobs:
         print("No jobs found today.")
