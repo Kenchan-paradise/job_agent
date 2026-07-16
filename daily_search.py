@@ -24,10 +24,11 @@ Candidate profile:
 
 SEARCH_QUERIES = [
     "EdTech job Finland 2026",
-    "project coordinator job Finland 2026",
+    "project coordinator Finland 2026",
     "quality assurance Finland 2026",
     "remote EdTech job Europe 2026",
-    "research assistant doctoral researcher education psychology Finland 2026",
+    "research assistant doctoral educational psychology Finland 2026",
+    "immersive experience project 2026"
 ]
 
 def search_jobs_with_claude():
