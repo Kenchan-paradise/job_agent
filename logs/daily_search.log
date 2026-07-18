@@ -127,3 +127,58 @@ Screened out 2 expired job(s):
   - Marketing Coordinator (deadline: 3.5.2026)
 Jobs remaining after expiry screen: 0
 No jobs found today.
+=== Daily Job Search — 2026-07-17 08:00 ===
+
+Searching for jobs with Claude...
+
+  Searching: EdTech job Finland 2026
+  → 1 jobs found
+  Searching: project coordinator Finland 2026
+  → 1 jobs found
+  Searching: quality assurance Finland 2026
+  JSON parse error for 'quality assurance Finland 2026': Extra data: line 17 column 1 (char 1220)
+  Searching: remote EdTech job Europe 2026
+  → 0 jobs found
+  Searching: research assistant doctoral educational psychology Finland 2026
+  → 1 jobs found
+  Searching: immersive experience project 2026
+  → 0 jobs found
+
+Total unique jobs found: 3
+Screened out 2 expired job(s):
+  - EdTech for Good Internship, Global Learning Innovation Hub (deadline: 14 November 2025)
+  - Part-time Project Coordinator (deadline: 16 June 2026)
+Jobs remaining after expiry screen: 1
+
+Saving to Google Sheets...
+Added: 1 new jobs
+Skipped: 0 duplicates (already in sheet)
+
+Done. Open your Google Sheet to see today's results.
+=== Daily Job Search — 2026-07-18 08:00 ===
+
+Searching for jobs with Claude...
+
+  Searching: EdTech job Finland 2026
+  → 0 jobs found
+  Searching: project coordinator Finland 2026
+  → 1 jobs found
+  Searching: quality assurance Finland 2026
+  → 0 jobs found
+  Searching: remote EdTech job Europe 2026
+  → 0 jobs found
+  Searching: research assistant doctoral educational psychology Finland 2026
+  → 0 jobs found
+  Searching: immersive experience project 2026
+  → 1 jobs found
+
+Total unique jobs found: 2
+Screened out 1 expired job(s):
+  - Part-time Project Coordinator (deadline: 16 June 2026 (by 16:00))
+Jobs remaining after expiry screen: 1
+
+Saving to Google Sheets...
+Added: 1 new jobs
+Skipped: 0 duplicates (already in sheet)
+
+Done. Open your Google Sheet to see today's results.
