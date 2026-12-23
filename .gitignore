@@ -1,5 +1,18 @@
-.venv/
+# Secrets and personal files
 .env
-cv/
 credentials/
-log/
+cv/
+cover_letters/
+
+# Run logs (they show job search activity); keep the empty folder,
+# because the scheduled run writes into it
+logs/*
+!logs/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
