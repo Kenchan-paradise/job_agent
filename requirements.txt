@@ -1,0 +1,8 @@
+# Used by daily_search.py
+anthropic>=2.25
+python-dotenv>=1.2
+gspread>=6.2
+python-dateutil>=2.9
+
+# Used only by cv_reader.py, which the daily search does not call yet
+pdfplumber>=0.11
